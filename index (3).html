@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    
+    <!-- Made with love & mischief by Your Secret Admirer for your crush 💘 -->
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd4e5 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated floating hearts background */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart-bg {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(10deg);
+            }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        /* Question section */
+        .question-section {
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .question-section.hide {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            color: #ff0066;
+            margin-bottom: 40px;
+            text-shadow: 3px 3px 6px rgba(255, 0, 102, 0.3);
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Buttons container */
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            position: relative;
+            min-height: 200px;
+        }
+
+        /* Button styles */
+        button {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            font-weight: 600;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff0066, #ff3385);
+            color: white;
+            animation: yesGlow 2s infinite ease-in-out;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1) rotate(-2deg);
+            box-shadow: 0 12px 30px rgba(255, 0, 102, 0.4);
+        }
+
+        @keyframes yesGlow {
+            0%, 100% {
+                box-shadow: 0 8px 20px rgba(255, 0, 102, 0.3);
+            }
+            50% {
+                box-shadow: 0 8px 40px rgba(255, 0, 102, 0.6);
+            }
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #a8a8a8, #c0c0c0);
+            color: white;
+            position: absolute;
+            transition: all 0.15s ease-out;
+        }
+
+        .no-btn:hover {
+            transform: scale(1.05);
+            animation: shakeNo 0.3s ease infinite;
+        }
+
+        .no-btn.running {
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            animation: spinAway 0.5s ease;
+        }
+
+        .no-btn.scared {
+            animation: vibrate 0.1s linear infinite;
+        }
+
+        @keyframes shakeNo {
+            0%, 100% { transform: scale(1.05) rotate(0deg); }
+            25% { transform: scale(1.05) rotate(-10deg); }
+            75% { transform: scale(1.05) rotate(10deg); }
+        }
+
+        @keyframes spinAway {
+            0% { transform: rotate(0deg) scale(1); }
+            100% { transform: rotate(360deg) scale(0.8); }
+        }
+
+        @keyframes vibrate {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-2px, 2px); }
+            50% { transform: translate(2px, -2px); }
+            75% { transform: translate(-2px, -2px); }
+        }
+
+        /* Popup tooltip around No button */
+        .no-tooltip {
+            position: absolute;
+            background: linear-gradient(135deg, #ff6b35, #ff8c42);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+            white-space: nowrap;
+            animation: tooltipFloat 2s ease-in-out infinite;
+        }
+
+        .no-tooltip.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .no-tooltip::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid #ff8c42;
+        }
+
+        @keyframes tooltipFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Success section */
+        .success-section {
+            display: none;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .success-section.show {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #ff0066, #ff6699);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 0, 102, 0.4);
+            animation: successPop 0.6s ease-out;
+        }
+
+        @keyframes successPop {
+            0% {
+                transform: scale(0);
+                rotate: -180deg;
+            }
+            60% {
+                transform: scale(1.1);
+                rotate: 10deg;
+            }
+            100% {
+                transform: scale(1);
+                rotate: 0deg;
+            }
+        }
+
+        .success-message h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(2rem, 6vw, 3rem);
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .success-message p {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            color: white;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Troll message */
+        .troll-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #ff6b35, #ff8c42);
+            color: white;
+            padding: 30px 50px;
+            border-radius: 20px;
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            font-weight: 600;
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100;
+            transition: opacity 0.3s ease;
+            text-align: center;
+        }
+
+        .troll-message.show {
+            opacity: 1;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+            25% { transform: translate(-50%, -50%) rotate(-5deg); }
+            75% { transform: translate(-50%, -50%) rotate(5deg); }
+        }
+
+        /* Confetti hearts */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .confetti-heart {
+            position: absolute;
+            font-size: 30px;
+            animation: fall 3s linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes fall {
+            0% {
+                opacity: 1;
+                transform: translateY(-100px) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .buttons {
+                min-height: 150px;
+            }
+            
+            button {
+                padding: 15px 35px;
+                font-size: 1.2rem;
+            }
+            
+            .success-message {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Main container -->
+    <div class="container">
+        <!-- Question Section -->
+        <div class="question-section" id="questionSection">
+            <h1>Will you be my Valentine BABY? 💕👀</h1>
+            <div class="buttons" id="buttonsContainer">
+                <button class="yes-btn" id="yesBtn">Yes! 🥰</button>
+                <button class="no-btn" id="noBtn">No 😭</button>
+                <!-- Popup tooltip for No button -->
+                <div class="no-tooltip" id="noTooltip">Wait! Don't go! 🥺</div>
+            </div>
+        </div>
+
+        <!-- Success Section -->
+        <div class="success-section" id="successSection">
+            <div class="success-message">
+                <h2>YAYYYY! I knew you'd say yes! 💖✨</h2>
+                <p>You're officially my Valentine now 😘<br><br>Can't wait to spoil you and make unforgettable memories together! 💕🌹</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Troll message -->
+    <div class="troll-message" id="trollMessage">
+        Lol nope! You can't escape me 😏💕
+    </div>
+
+    <!-- Confetti container -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <script>
+        // Configuration
+        const NO_BUTTON_TEXTS = [
+            "No 😭",
+            "Are you sure? 🥺",
+            "Please? 💔",
+            "Don't break my heart! 😢",
+            "Think about it... 🤔",
+            "Nooo come back! 😰",
+            "Pretty please? 🙏",
+            "I'll be sad! 😿"
+        ];
+
+        const TOOLTIP_MESSAGES = [
+            "Wait! Don't go! 🥺",
+            "Hey! Come back here! 😤",
+            "You're breaking my heart! 💔",
+            "Stop running away! 🏃‍♂️",
+            "I'm not giving up! 💪",
+            "You know you want to say yes! 😏",
+            "Catch me if you can! 😜",
+            "This is getting fun! 🎯",
+            "Almost got me! 😅",
+            "Just say YES already! 💕"
+        ];
+
+        const MAX_NO_ATTEMPTS = 6;
+        let noAttempts = 0;
+        let tooltipIndex = 0;
+
+        // Elements
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionSection = document.getElementById('questionSection');
+        const successSection = document.getElementById('successSection');
+        const trollMessage = document.getElementById('trollMessage');
+        const buttonsContainer = document.getElementById('buttonsContainer');
+        const confettiContainer = document.getElementById('confettiContainer');
+        const noTooltip = document.getElementById('noTooltip');
+
+        // Create floating hearts background
+        function createFloatingHearts() {
+            const floatingHearts = document.getElementById('floatingHearts');
+            const heartEmojis = ['💕', '💖', '💗', '💓', '💝', '❤️', '💘'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.animationDuration = (10 + Math.random() * 10) + 's';
+                floatingHearts.appendChild(heart);
+            }
+        }
+
+        // Show tooltip with message
+        function showTooltip() {
+            const buttonRect = noBtn.getBoundingClientRect();
+            const containerRect = buttonsContainer.getBoundingClientRect();
+            
+            // Position tooltip above the button
+            const tooltipX = buttonRect.left - containerRect.left + (buttonRect.width / 2);
+            const tooltipY = buttonRect.top - containerRect.top - 15;
+            
+            noTooltip.style.left = tooltipX + 'px';
+            noTooltip.style.top = tooltipY + 'px';
+            noTooltip.style.transform = 'translate(-50%, -100%)';
+            
+            // Update tooltip message
+            noTooltip.textContent = TOOLTIP_MESSAGES[tooltipIndex % TOOLTIP_MESSAGES.length];
+            tooltipIndex++;
+            
+            noTooltip.classList.add('show');
+        }
+
+        // Hide tooltip
+        function hideTooltip() {
+            noTooltip.classList.remove('show');
+        }
+
+        // Move No button to random position with more action
+        function moveNoButton() {
+            const container = buttonsContainer.getBoundingClientRect();
+            const button = noBtn.getBoundingClientRect();
+            
+            // Calculate safe boundaries
+            const maxX = container.width - button.width - 20;
+            const maxY = container.height - button.height - 20;
+            
+            // Generate random position
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            // Add scared animation
+            noBtn.classList.add('scared');
+            setTimeout(() => noBtn.classList.remove('scared'), 300);
+            
+            // Apply position with animation
+            noBtn.classList.add('running');
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            // Randomly change button size for more chaos
+            const randomScale = 0.8 + Math.random() * 0.4; // Between 0.8 and 1.2
+            noBtn.style.transform = `scale(${randomScale})`;
+            
+            // Update button text
+            noAttempts++;
+            if (noAttempts < NO_BUTTON_TEXTS.length) {
+                noBtn.textContent = NO_BUTTON_TEXTS[noAttempts];
+            }
+            
+            // Show tooltip
+            setTimeout(showTooltip, 350);
+            
+            // Hide tooltip after a bit
+            setTimeout(hideTooltip, 2000);
+            
+            // Make Yes button bigger to tempt user
+            const yesScale = 1 + (noAttempts * 0.1);
+            yesBtn.style.transform = `scale(${Math.min(yesScale, 1.5)})`;
+            
+            // Check if max attempts reached
+            if (noAttempts >= MAX_NO_ATTEMPTS) {
+                setTimeout(showTrollMessage, 500);
+            }
+        }
+
+        // Show troll message and auto-click Yes
+        function showTrollMessage() {
+            hideTooltip();
+            trollMessage.classList.add('show');
+            
+            setTimeout(() => {
+                trollMessage.classList.remove('show');
+                setTimeout(() => {
+                    triggerYes();
+                }, 300);
+            }, 2000);
+        }
+
+        // Create confetti hearts
+        function createConfetti() {
+            const heartEmojis = ['❤️', '💕', '💖', '💗', '💓', '💝', '💘', '🌹', '✨', '⭐'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti-heart';
+                    confetti.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    confettiContainer.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 50);
+            }
+        }
+
+        // Trigger Yes response
+        function triggerYes() {
+            // Change background
+            document.body.style.background = 'linear-gradient(135deg, #ff0066, #ff3385, #ff66a3)';
+            
+            // Hide question section
+            questionSection.classList.add('hide');
+            
+            // Show success section after animation
+            setTimeout(() => {
+                questionSection.style.display = 'none';
+                successSection.classList.add('show');
+                createConfetti();
+                
+                // Optional: Try to play a happy sound (browser may block without user interaction)
+                try {
+                    const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYGGWm98OScTgwOUKnl87ZiGwU7k9n0z3ozBS1+zPLaizsKGGS564+PTxMNTqTj8bllHAU2jdXyy3csBS1+zPDaizsKF2O56+afUBELTKXj8bllHAU2jdXxy3csBS1+zPDaizsKF2O56+afUBELTKXj8bllHAU2jdXxy3csBS1+zPDaizsKF2O56+afUBELTKXj8bllHAU=');
+                    audio.volume = 0.3;
+                    audio.play().catch(() => {});
+                } catch (e) {}
+            }, 500);
+        }
+
+        // Event Listeners
+        yesBtn.addEventListener('click', triggerYes);
+
+        // Move No button on hover and click
+        noBtn.addEventListener('mouseenter', (e) => {
+            moveNoButton();
+        });
+
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // Touch support for mobile
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // Also trigger on mouse move near the button for extra mischief
+        let lastMoveTime = 0;
+        buttonsContainer.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastMoveTime < 500) return; // Throttle
+            
+            const buttonRect = noBtn.getBoundingClientRect();
+            const distance = Math.sqrt(
+                Math.pow(e.clientX - (buttonRect.left + buttonRect.width / 2), 2) +
+                Math.pow(e.clientY - (buttonRect.top + buttonRect.height / 2), 2)
+            );
+            
+            // If cursor gets close (within 80px), run away!
+            if (distance < 80 && noAttempts < MAX_NO_ATTEMPTS) {
+                lastMoveTime = now;
+                moveNoButton();
+            }
+        });
+
+        // Initialize
+        createFloatingHearts();
+
+        // Set initial position for No button
+        noBtn.style.position = 'absolute';
+        noBtn.style.left = '50%';
+        noBtn.style.transform = 'translateX(80px)';
+    </script>
+</body>
+</html>
